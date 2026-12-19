@@ -6,6 +6,11 @@ The Claude Code plugin for Lead Bridge. It lets a session ask the team lead for 
 - `/lead:share [note]` sends the session's last output to the dashboard. It does not wait.
 - `/lead:inbox` fetches answers that arrived after the session that asked had closed.
 
+It also does two things on its own:
+
+- **Escalation rule.** The server tells the agent to ask the lead before it decides on architecture, database schema, dependencies, public API contracts or security.
+- **Question log.** Each question the agent asks you through its question tool is sent to the dashboard with your answer, so the lead can see what agents ask. This needs Windows PowerShell. Questions the agent writes as plain text are not logged.
+
 ## Setup
 
 1. Sign in to the Lead Bridge dashboard and create a token on the Settings page.
