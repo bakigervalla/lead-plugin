@@ -1,0 +1,13 @@
+{
+  "name": "lead-bridge",
+  "owner": {
+    "name": "Lead bridge"
+  },
+  "plugins": [
+    {
+      "name": "lead",
+      "source": "./plugin",
+      "description": "Ask the team lead for decisions and share session output with them"
+    }
+  ]
+}

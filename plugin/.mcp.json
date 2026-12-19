@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lead": {
+      "type": "http",
+      "url": "${LEAD_URL}/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LEAD_TOKEN}"
+      }
+    }
+  }
+}
