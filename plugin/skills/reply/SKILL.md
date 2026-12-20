@@ -18,6 +18,6 @@ Fill the tool arguments:
 - `done`: true only when the text starts with the word `done`. Then the rest, if any, is the reply text. If nothing remains, send "Done." as the text. Otherwise leave `done` out.
 - `decision`: true only when the text starts with the word `decide`. Then the rest is the decision text. If nothing remains, ask for it. Otherwise leave `decision` out.
 
-Only a lead can decide, and only a question. Without `decide`, a lead's text is a plain reply, for example to ask the developer something first.
+Only a lead, or the person the question was sent to, can decide, and only a question. Without `decide`, their text is a plain reply, for example to ask the developer something first.
 
 Show the tool's result to the user word for word.
