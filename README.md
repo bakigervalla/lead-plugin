@@ -4,7 +4,9 @@ The Claude Code plugin for Lead Bridge. It lets a session ask the team lead for 
 
 - `/lead:ask [question]` sends a question and waits for a lead's answer.
 - `/lead:share [note]` sends the session's last output to the dashboard. It does not wait.
-- `/lead:inbox` fetches answers that arrived after the session that asked had closed.
+- `/lead:inbox` shows everything waiting on you: decisions that arrived after the session that asked had closed, tasks assigned to you, and new replies.
+- `/lead:task @login <task>` assigns a task to a developer. For leads only.
+- `/lead:reply <id> <text>` replies on a question, share or task. Start the text with `done` to mark it done. A lead starts the text with `decide` to record it as the decision on a question.
 
 It also does two things on its own:
 
@@ -31,4 +33,4 @@ It also does two things on its own:
    claude plugin install lead@lead-bridge
    ```
 
-Sessions started after that have the three commands.
+Sessions started after that have the five commands.

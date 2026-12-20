@@ -1,10 +1,17 @@
 ---
-description: Fetch team lead decisions that arrived after the session that asked had closed
-allowed-tools: mcp__plugin_lead_lead__list_my_decisions
+description: Show everything waiting on you - questions to decide, decisions, tasks and new replies
+allowed-tools: mcp__plugin_lead_lead__list_waiting_on_me, mcp__plugin_lead_lead__reply
 ---
 
-Call the `list_my_decisions` tool of the `lead` MCP server.
+Call the `list_waiting_on_me` tool of the `lead` MCP server.
 
-If it returns decisions, show each one to the developer word for word, with its number and the question it answers. Then ask, for each, whether to apply it, decline it or modify it, and act only on their choice.
+If it says nothing is waiting, say so.
 
-If it returns none, say there are no new decisions.
+Otherwise show each item to the user word for word, with its number. Then ask, per item:
+
+- a question that waits for a lead's decision: what the decision is. Do not decide it yourself. Send the user's decision with `reply` and `decision` true; without `decision` the text is a plain reply.
+- a decision: whether to apply it, decline it or modify it
+- a task: whether to start on it now
+- new replies: whether to answer
+
+Act only on the user's choice. Use the `reply` tool only when the user asks to reply or to mark something done.
