@@ -8,7 +8,7 @@ The Claude Code plugin for Lead Bridge. It lets a session ask the team lead for 
 - `/lead:task @person <task>` assigns a task to a developer. For leads only.
 - `/lead:reply <id> <text>` replies on a question, share or task. Start the text with `done` to mark it done. A lead starts the text with `decide` to record it as the decision on a question.
 - `/lead:team` shows the people on the team and their usernames.
-- `/lead:watch <id> [stop] [@person]` adds you as a watcher, so the request shows in your Watching view. Add `stop` to stop watching, or `@person` to add someone else.
+- `/lead:watch <id> [stop] [@person]` adds you as a watcher: the request shows in your Watching view, and the dashboard alerts you about replies, decisions and status changes on it. Add `stop` to stop watching, or `@person` to add someone else.
 
 In a terminal, typing `@` lists the team next to files, as entries like `lead://people/<login>`. Pick one, or just type `@username` or part of a name.
 
