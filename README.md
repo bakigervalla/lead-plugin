@@ -2,11 +2,15 @@
 
 The Claude Code plugin for Lead Bridge. It lets a session ask the team lead for a decision and get the answer back in the same session.
 
-- `/lead:ask [question]` sends a question and waits for a lead's answer.
+- `/lead:ask [@person] [question]` sends a question and waits for the answer. Without a person it goes to all leads.
 - `/lead:share [note]` sends the session's last output to the dashboard. It does not wait.
 - `/lead:inbox` shows everything waiting on you: decisions that arrived after the session that asked had closed, tasks assigned to you, and new replies.
-- `/lead:task @login <task>` assigns a task to a developer. For leads only.
+- `/lead:task @person <task>` assigns a task to a developer. For leads only.
 - `/lead:reply <id> <text>` replies on a question, share or task. Start the text with `done` to mark it done. A lead starts the text with `decide` to record it as the decision on a question.
+- `/lead:team` shows the people on the team and their usernames.
+- `/lead:watch <id> [stop] [@person]` adds you as a watcher, so the request shows in your Watching view. Add `stop` to stop watching, or `@person` to add someone else.
+
+In a terminal, typing `@` lists the team next to files, as entries like `lead://people/<login>`. Pick one, or just type `@username` or part of a name.
 
 It also does two things on its own:
 
@@ -33,4 +37,4 @@ It also does two things on its own:
    claude plugin install lead@lead-bridge
    ```
 
-Sessions started after that have the five commands.
+Sessions started after that have the seven commands.
