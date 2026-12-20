@@ -14,7 +14,7 @@ The first word is the request number. A leading `#` is fine. The rest is the rep
 Fill the tool arguments:
 
 - `id`: the request number
-- `text`: the reply, word for word. Do not shorten or reword it.
+- `text`: the reply, word for word. Do not shorten or reword it. A `@username` in the text adds that person as a watcher, so keep it as typed. If a person picked from the `@` list shows as `lead://people/<login>`, write `@<login>` in its place.
 - `done`: true only when the text starts with the word `done`. Then the rest, if any, is the reply text. If nothing remains, send "Done." as the text. Otherwise leave `done` out.
 - `decision`: true only when the text starts with the word `decide`. Then the rest is the decision text. If nothing remains, ask for it. Otherwise leave `decision` out.
 

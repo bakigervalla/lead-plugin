@@ -6,7 +6,7 @@ The Claude Code plugin for Lead Bridge. It lets a session ask the team lead for 
 - `/lead:share [note]` sends the session's last output to the dashboard. It does not wait.
 - `/lead:inbox` shows everything waiting on you: decisions that arrived after the session that asked had closed, tasks assigned to you, and new replies.
 - `/lead:task @person <task>` assigns a task to a developer. For leads only.
-- `/lead:reply <id> <text>` replies on a question, share or task. Start the text with `done` to mark it done. A lead starts the text with `decide` to record it as the decision on a question.
+- `/lead:reply <id> <text>` replies on a question, share or task. Start the text with `done` to mark it done. A lead starts the text with `decide` to record it as the decision on a question. Write `@username` in the text to add that person as a watcher; the dashboard alerts them that they were mentioned.
 - `/lead:team` shows the people on the team and their usernames.
 - `/lead:watch <id> [stop] [@person]` adds you as a watcher: the request shows in your Watching view, and the dashboard alerts you about replies, decisions and status changes on it. Add `stop` to stop watching, or `@person` to add someone else.
 
