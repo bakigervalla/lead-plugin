@@ -1,5 +1,5 @@
 {
-  "description": "Logs each question the agent asks the developer, with the answer, to Lead Bridge.",
+  "description": "Logs each question the agent asks the developer, with the answer, to Lead Bridge, and says which requests wait on you.",
   "hooks": {
     "PostToolUse": [
       {
@@ -16,6 +16,41 @@
             ],
             "async": true,
             "timeout": 100
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-NonInteractive",
+              "-Command",
+              "if (-not $env:LEAD_URL -or -not $env:LEAD_TOKEN) { exit 0 }; try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false); $in = [IO.StreamReader]::new([Console]::OpenStandardInput(), [Text.Encoding]::UTF8).ReadToEnd() | ConvertFrom-Json; $dir = if ($env:CLAUDE_PLUGIN_DATA) { $env:CLAUDE_PLUGIN_DATA } else { Join-Path $env:TEMP 'lead-plugin' }; New-Item -ItemType Directory -Force -Path $dir | Out-Null; $file = Join-Path $dir ('inbox-' + ($in.session_id -replace '[^\\w-]', '') + '.txt'); $since = ''; if ($in.hook_event_name -eq 'UserPromptSubmit' -and (Test-Path $file)) { if ((Get-Item $file).LastWriteTime -gt (Get-Date).AddSeconds(-60)) { exit 0 }; $since = '?since=' + (Get-Content $file -TotalCount 1) } else { Get-ChildItem $dir -Filter 'inbox-*.txt' | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-7) } | Remove-Item }; $r = Invoke-RestMethod -Uri ($env:LEAD_URL.TrimEnd('/') + '/api/agent-inbox' + $since) -Headers @{ Authorization = ('Bearer ' + $env:LEAD_TOKEN) } -TimeoutSec 4; Set-Content -Path $file -Value $r.now; if ($r.text) { @{ systemMessage = $r.text; hookSpecificOutput = @{ hookEventName = $in.hook_event_name; additionalContext = $r.text } } | ConvertTo-Json -Compress } } catch { }; exit 0"
+            ],
+            "timeout": 8
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-NonInteractive",
+              "-Command",
+              "if (-not $env:LEAD_URL -or -not $env:LEAD_TOKEN) { exit 0 }; try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false); $in = [IO.StreamReader]::new([Console]::OpenStandardInput(), [Text.Encoding]::UTF8).ReadToEnd() | ConvertFrom-Json; $dir = if ($env:CLAUDE_PLUGIN_DATA) { $env:CLAUDE_PLUGIN_DATA } else { Join-Path $env:TEMP 'lead-plugin' }; New-Item -ItemType Directory -Force -Path $dir | Out-Null; $file = Join-Path $dir ('inbox-' + ($in.session_id -replace '[^\\w-]', '') + '.txt'); $since = ''; if ($in.hook_event_name -eq 'UserPromptSubmit' -and (Test-Path $file)) { if ((Get-Item $file).LastWriteTime -gt (Get-Date).AddSeconds(-60)) { exit 0 }; $since = '?since=' + (Get-Content $file -TotalCount 1) } else { Get-ChildItem $dir -Filter 'inbox-*.txt' | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-7) } | Remove-Item }; $r = Invoke-RestMethod -Uri ($env:LEAD_URL.TrimEnd('/') + '/api/agent-inbox' + $since) -Headers @{ Authorization = ('Bearer ' + $env:LEAD_TOKEN) } -TimeoutSec 4; Set-Content -Path $file -Value $r.now; if ($r.text) { @{ systemMessage = $r.text; hookSpecificOutput = @{ hookEventName = $in.hook_event_name; additionalContext = $r.text } } | ConvertTo-Json -Compress } } catch { }; exit 0"
+            ],
+            "timeout": 8
           }
         ]
       }
