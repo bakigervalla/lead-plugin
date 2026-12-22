@@ -1,5 +1,5 @@
 ---
-description: Reply on a question, share or task, decide a question, or mark it done
+description: Reply on a request, decide a question, or mark it done
 argument-hint: "<id> <text>"
 allowed-tools: mcp__plugin_lead_lead__reply
 disable-model-invocation: true
